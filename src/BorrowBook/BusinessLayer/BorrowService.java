@@ -4,7 +4,6 @@ import BorrowBook.DataLayer.LoanRecordRepository;
 import BorrowBook.Models.Book;
 import model.LoanRecord;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 
 public class BorrowService {
