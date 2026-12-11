@@ -11,8 +11,6 @@ import java.time.LocalDate;
  * Handles the business logic for returning books.
  * Validates the return and communicates with the data layer.
  */
-
-// Handles the book return operations.
 public class ReturnService {
 
     private ReturnRepository returnRepository;
@@ -24,10 +22,14 @@ public class ReturnService {
         returnRepository = new ReturnRepository();
     }
 
-    /**
-     * Processes a book return.
-     */
-    public String returnBook(int memberId, int bookId) {
+/**
+* Processes a book return.
+*
+* @param memberId the ID of the library member
+* @param bookId the ID of the book being returned
+* @return a message indicating the result of the return operation
+*/
+public String returnBook(int memberId, int bookId) {
 
         if (memberId <= 0 || bookId <= 0) {
             return "Invalid Member ID or Book ID.";
