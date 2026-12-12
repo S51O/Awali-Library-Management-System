@@ -13,7 +13,7 @@ import java.time.LocalDate;
  */
 public class ReturnService {
 
-    private ReturnRepository returnRepository;
+    private final ReturnRepository returnRepository;
 
     /**
      * Initializes the Return Book data layer.
