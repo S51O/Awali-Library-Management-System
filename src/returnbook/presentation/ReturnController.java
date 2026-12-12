@@ -31,12 +31,12 @@ public class ReturnController {
             // Ask the member to enter their ID.
             System.out.print("Enter Member ID: ");
             int memberId =
-                    Integer.parseInt(scanner.nextLine());
+                Integer.parseInt(scanner.nextLine().trim());
 
             // Ask for the book being returned.
             System.out.print("Enter Book ID: ");
             int bookId =
-                    Integer.parseInt(scanner.nextLine());
+                    Integer.parseInt(scanner.nextLine().trim());
 
             // Process the return through the business layer.
             String result =
