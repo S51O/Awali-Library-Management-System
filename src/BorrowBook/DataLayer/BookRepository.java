@@ -79,18 +79,18 @@ public class BookRepository {
 
         return null;
     }
-
     /**
      * Marks a book as borrowed.
      *
-     * @param bookId the ID of the book to borrow
+     * @return true if the book was successfully updated
      */
-    public void updateBookStatus(int bookId) {
+    public boolean updateBookStatus(int bookId) {
         try {
-            updateAvailability(bookId, false);
+            return updateAvailability(bookId, false);
         } catch (IOException e) {
             System.out.println("Error updating book: "
                     + e.getMessage());
+            return false;
         }
     }
 
