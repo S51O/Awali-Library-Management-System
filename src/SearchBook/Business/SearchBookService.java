@@ -11,7 +11,7 @@ import SearchBook.Data.BookData;
  */
 public class SearchBookService {
 
-    private BookData bookData;
+    private final BookData bookData;
 
     /**
      * Initializes the data object used to search books.
