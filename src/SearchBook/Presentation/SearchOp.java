@@ -13,8 +13,8 @@ import SearchBook.Data.Book;
 public class SearchOp {
 
 
-    private SearchBookService searchBookService;
-    private Scanner scanner;
+    private final SearchBookService searchBookService;
+    private final Scanner scanner;
 
 
     public SearchOp() {
