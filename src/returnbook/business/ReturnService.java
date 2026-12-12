@@ -56,24 +56,16 @@ public String returnBook(int memberId, int bookId) {
                 return "Book is already marked as available.";
             }
 
-            // Step 4: Record the return date.
+            // Step 4: Complete the return with rollback support.
             String returnDate = LocalDate.now().toString();
-
-            boolean loanUpdated =
-                    returnRepository.markLoanReturned(
+            
+            boolean returnCompleted =
+                    returnRepository.completeReturn(
                             memberId, bookId, returnDate);
-
-            if (!loanUpdated) {
-                return "Unable to update the loan record.";
-            }
-
-            // Step 5: Update book availability.
-            boolean bookUpdated =
-                    returnRepository.updateBookAvailability(bookId);
-
-            if (!bookUpdated) {
-                return "Unable to update book availability. "
-                        + "Please check the records.";
+            
+            if (!returnCompleted) {
+                return "Unable to complete the return. "
+                        + "Original records have been restored.";
             }
 
             return "Book returned successfully! "
