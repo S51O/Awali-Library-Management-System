@@ -13,8 +13,8 @@ import java.io.IOException;
  */
 public class ReturnRepository {
 
-    private BookRepository bookRepository;
-    private LoanRecordRepository loanRepository;
+    private final BookRepository bookRepository;
+    private final LoanRecordRepository loanRepository;
 
     /**
      * Initializes the shared repositories.
