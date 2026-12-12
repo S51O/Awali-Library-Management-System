@@ -20,26 +20,26 @@ public class LoanRecordRepository {
 
     /**
      * Saves a new borrowing record to the loans file.
+     *
+     * @return true if the record was saved successfully
      */
-    public void saveLoanRecord(LoanRecord loan) {
+    public boolean saveLoanRecord(LoanRecord loan) {
 
-        try {
-            FileWriter writer =
-                    new FileWriter(FILE_NAME, true);
+        try (FileWriter writer = new FileWriter(FILE_NAME, true)) {
 
             writer.write(
                     loan.getMemberId() + "," +
-                    loan.getBookId() + "," +
-                    loan.getBorrowDate() + "," +
-                    System.lineSeparator()
+                            loan.getBookId() + "," +
+                            loan.getBorrowDate() + "," +
+                            System.lineSeparator()
             );
 
-            writer.close();
-
         } catch (IOException e) {
-            System.out.println(
-                    "Error saving loan record.");
+            System.out.println("Error saving loan record.");
+            return false;
         }
+
+        return true;
     }
 
     /**
