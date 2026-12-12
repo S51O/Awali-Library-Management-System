@@ -41,7 +41,7 @@ public class BookData {
             if (String.valueOf(book.getBookId()).equals(keyword)
                     || book.getTitle().toLowerCase().contains(keyword)
                     || book.getAuthor().toLowerCase().contains(keyword)
-                    || book.getIsbn().contains(keyword)) {
+                    || book.getIsbn().toLowerCase().contains(keyword)) {
 
                 results.add(new Book(
                         book.getBookId(),
