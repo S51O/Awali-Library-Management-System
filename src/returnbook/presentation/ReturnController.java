@@ -11,7 +11,7 @@ import ReturnBook.business.ReturnService;
  */
 public class ReturnController {
 
-    private ReturnService returnService;
+    private final ReturnService returnService;
 
     /**
      * Initializes the return service.
