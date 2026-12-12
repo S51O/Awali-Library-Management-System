@@ -27,6 +27,10 @@ public class SearchBookService {
      * @return a list of matching books
      */
     public List<Book> searchBook(String keyword) {
+
+        if (keyword == null || keyword.trim().isEmpty()) {
+            return java.util.Collections.emptyList();
+        }
         return bookData.searchBooks(keyword);
     }
 }
