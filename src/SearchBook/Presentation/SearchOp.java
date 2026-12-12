@@ -6,13 +6,16 @@ import java.util.Scanner;
 import SearchBook.Business.SearchBookService;
 import SearchBook.Data.Book;
 
+
 /**
  * Presentation layer for searching books.
  */
 public class SearchOp {
 
-    private SearchBookService searchBookService;
-    private Scanner scanner;
+
+    private final SearchBookService searchBookService;
+    private final Scanner scanner;
+
 
     public SearchOp() {
         searchBookService = new SearchBookService();
@@ -25,9 +28,13 @@ public class SearchOp {
     public void searchBook() {
 
         System.out.println("===== Search Book =====");
-        System.out.print("Enter book title, author, or ISBN ");
+        System.out.print("Enter book ID, title, author, or ISBN: ");
 
         String keyword = scanner.nextLine();
+        if (keyword.trim().isEmpty()) {
+            System.out.println("Please enter a search keyword.");
+            return;
+        }
 
         List<Book> results =
                 searchBookService.searchBook(keyword);
