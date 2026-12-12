@@ -11,11 +11,9 @@ import java.time.LocalDate;
  * Handles the business logic for returning books.
  * Validates the return and communicates with the data layer.
  */
-
-// Handles the book return operations.
 public class ReturnService {
 
-    private ReturnRepository returnRepository;
+    private final ReturnRepository returnRepository;
 
     /**
      * Initializes the Return Book data layer.
@@ -24,10 +22,14 @@ public class ReturnService {
         returnRepository = new ReturnRepository();
     }
 
-    /**
-     * Processes a book return.
-     */
-    public String returnBook(int memberId, int bookId) {
+/**
+* Processes a book return.
+*
+* @param memberId the ID of the library member
+* @param bookId the ID of the book being returned
+* @return a message indicating the result of the return operation
+*/
+public String returnBook(int memberId, int bookId) {
 
         if (memberId <= 0 || bookId <= 0) {
             return "Invalid Member ID or Book ID.";
@@ -54,24 +56,16 @@ public class ReturnService {
                 return "Book is already marked as available.";
             }
 
-            // Step 4: Record the return date.
+            // Step 4: Complete the return with rollback support.
             String returnDate = LocalDate.now().toString();
-
-            boolean loanUpdated =
-                    returnRepository.markLoanReturned(
+            
+            boolean returnCompleted =
+                    returnRepository.completeReturn(
                             memberId, bookId, returnDate);
-
-            if (!loanUpdated) {
-                return "Unable to update the loan record.";
-            }
-
-            // Step 5: Update book availability.
-            boolean bookUpdated =
-                    returnRepository.updateBookAvailability(bookId);
-
-            if (!bookUpdated) {
-                return "Unable to update book availability. "
-                        + "Please check the records.";
+            
+            if (!returnCompleted) {
+                return "Unable to complete the return. "
+                        + "Original records have been restored.";
             }
 
             return "Book returned successfully! "
